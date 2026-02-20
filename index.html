@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Галерея собачек</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="gallery">
+    <header class="gallery__header">
+      <h1 class="gallery__title">Галерея собачек</h1>
+      <p class="gallery__subtitle">Нажмите кнопку, чтобы загрузить фотографии</p>
+    </header>
+
+    <div class="gallery__controls">
+      <button class="gallery__btn" id="loadBtn" type="button">
+        Загрузить фотографии
+      </button>
+    </div>
+
+    <div class="gallery__loader" id="loader">
+      <div class="gallery__spinner"></div>
+    </div>
+
+    <div class="gallery__error" id="errorMessage"></div>
+
+    <div class="gallery__grid" id="photoGrid"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

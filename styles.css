@@ -1,0 +1,195 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #f0f2f5;
+  --color-header-bg: #1a1a2e;
+  --color-accent: #4361ee;
+  --color-accent-hover: #3a56d4;
+  --color-text-light: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.65);
+  --color-card-bg: #ffffff;
+  --color-shadow-sm: rgba(0, 0, 0, 0.08);
+  --color-shadow-md: rgba(0, 0, 0, 0.16);
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-error-text: #dc2626;
+  --border-radius-card: 12px;
+  --border-radius-btn: 8px;
+  --transition: 0.3s ease;
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+}
+
+/* ===== Gallery ===== */
+.gallery {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px 60px;
+}
+
+/* ===== Gallery Header ===== */
+.gallery__header {
+  background-color: var(--color-header-bg);
+  text-align: center;
+  padding: 52px 16px;
+  margin: 0 -16px 40px;
+}
+
+.gallery__title {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 700;
+  color: var(--color-text-light);
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
+.gallery__subtitle {
+  font-size: 16px;
+  color: var(--color-text-muted);
+}
+
+/* ===== Gallery Controls ===== */
+.gallery__controls {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.gallery__btn {
+  padding: 14px 36px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font-family);
+  color: var(--color-text-light);
+  background-color: var(--color-accent);
+  border: none;
+  border-radius: var(--border-radius-btn);
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 14px rgba(67, 97, 238, 0.35);
+}
+
+.gallery__btn:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(67, 97, 238, 0.45);
+}
+
+.gallery__btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(67, 97, 238, 0.3);
+}
+
+.gallery__btn--loading,
+.gallery__btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Gallery Loader ===== */
+.gallery__loader {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 0;
+}
+
+.gallery__loader--visible {
+  display: flex;
+}
+
+.gallery__spinner {
+  width: 52px;
+  height: 52px;
+  border: 4px solid rgba(67, 97, 238, 0.2);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== Gallery Error ===== */
+.gallery__error {
+  display: none;
+  text-align: center;
+  padding: 14px 24px;
+  margin-bottom: 24px;
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--border-radius-btn);
+  color: var(--color-error-text);
+  font-size: 15px;
+}
+
+.gallery__error--visible {
+  display: block;
+}
+
+/* ===== Gallery Grid ===== */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* ===== Gallery Item ===== */
+.gallery__item {
+  aspect-ratio: 1;
+  border-radius: var(--border-radius-card);
+  overflow: hidden;
+  background-color: var(--color-card-bg);
+  box-shadow: 0 2px 8px var(--color-shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.gallery__item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 28px var(--color-shadow-md);
+}
+
+.gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition);
+}
+
+.gallery__item:hover .gallery__img {
+  transform: scale(1.06);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .gallery__grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .gallery__header {
+    padding: 36px 16px;
+  }
+}
